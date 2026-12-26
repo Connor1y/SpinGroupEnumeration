@@ -1,0 +1,14 @@
+[
+  {
+    "name": "census.csv",
+    "sha256": "e80445f190bc9d96b176f588680a5edeee6a4870975073f69a1f0c45c603f384"
+  },
+  {
+    "name": "by-index.csv",
+    "sha256": "07c22366501c3b210d0ba02c46daaf3b5e4a06b19b7c7adde2f62ec120fc398c"
+  },
+  {
+    "name": "native-check.csv",
+    "sha256": "80409bffa41cacc3a50be24cb35b4ad2b845d1ac771fe9b8ea2e39581c440f98"
+  }
+]

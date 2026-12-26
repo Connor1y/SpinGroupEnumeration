@@ -1,0 +1,7 @@
+# Keep frozen inputs byte-identical to their source objects.
+* text=auto eol=lf
+data/parents/axial/*.jl -text -whitespace
+data/parents/axial/*.csv -text
+licenses/Crystalline-LICENSE.md -text -whitespace
+licenses/*-LICENSE -text
+*.gz binary

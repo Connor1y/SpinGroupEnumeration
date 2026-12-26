@@ -1,0 +1,27 @@
+{
+  "rot": {
+    "file": "src/tables/rotation_translation.jl",
+    "sha": "f2db50088e8ae0786723177f770c0a5c13785a2e",
+    "display_url": "https://github.com/thchr/Crystalline.jl/blob/master/src/tables/rotation_translation.jl"
+  },
+  "group": {
+    "file": "src/tables/groups/subperiodicgroup.jl",
+    "sha": "2838abc791d820c9e89746f8cd05a8e63ffef9eb",
+    "display_url": "https://github.com/thchr/Crystalline.jl/blob/master/src/tables/groups/subperiodicgroup.jl"
+  },
+  "gen": {
+    "file": "src/tables/generators/subperiodicgroup.jl",
+    "sha": "bd1ed88172f9cd2ee9c82b61ccfcc7d1f502fd40",
+    "display_url": "https://github.com/thchr/Crystalline.jl/blob/master/src/tables/generators/subperiodicgroup.jl"
+  },
+  "sym": {
+    "file": "src/subperiodic.jl",
+    "sha": "6028ec0d3167f9df3c4ac712e5b9d0197d027197",
+    "display_url": "https://github.com/thchr/Crystalline.jl/blob/master/src/subperiodic.jl"
+  },
+  "lic": {
+    "file": "LICENSE.md",
+    "sha": "8bfb846d1e9b29f8299d64d292d5fc9b9a726008",
+    "display_url": "https://github.com/thchr/Crystalline.jl/blob/master/LICENSE.md"
+  }
+}
