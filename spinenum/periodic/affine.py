@@ -14,7 +14,7 @@ import numpy as np
 import sympy as sp
 from sympy.matrices.normalforms import smith_normal_decomp
 
-root = Path(__file__).resolve().parents[2] / "data" / "parents"
+root = Path(__file__).resolve().parents[1] / "data" / "parents"
 if not __debug__:
     raise RuntimeError("Assertions required")
 
