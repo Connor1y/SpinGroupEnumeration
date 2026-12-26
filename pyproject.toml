@@ -19,6 +19,9 @@ dependencies = [
 [project.scripts]
 spinenum = "spinenum.__main__:main"
 
+[tool.setuptools]
+include-package-data = false
+
 [tool.setuptools.packages.find]
 include = ["spinenum", "spinenum.*"]
 namespaces = false

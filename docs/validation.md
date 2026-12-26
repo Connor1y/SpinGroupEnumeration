@@ -51,6 +51,7 @@ Each group is regenerated first. A profile fingerprint gates all subsequent name
 |---|---:|---|
 | Names, parent, indices, spin dimension, placement | 299,729 records in 4,932 profiles | All matched |
 | Finite operations after including the pure-spin branches | 19,157,380 | Same spatial operations, Seitz translations, spin actions and spinor signs. Maximum component error below 1.4 × 10⁻¹³ |
+| Ordered international generator slots | 1,512,379 | Each index points into the correct spatial section. Magnetic shifts map to the stated conventional copies with maximum component discrepancy below 1.3 × 10⁻¹⁵ |
 | Wyckoff orbits | 2,502,540 strata and 64,360,206 positions | Orbit and stabilizer counts passed. All site letters, multiplicities and stored spin-site names matched. The lower-dimensional check also compared affine points, ranks, fixed operation IDs and moment bases |
 | Reciprocal records | 5,190,236 named positions and 4,472,844 bulk path segments | Ordered names and affine coordinates matched. Bulk path endpoints resolved against their versioned coordinate maps |
 | Directed inter-family witnesses | 122,728 distinct endpoint pairs and 132,517 paths | Preserved direction, both bases, origin and operation permutation |
