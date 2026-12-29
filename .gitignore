@@ -1,4 +1,12 @@
 /build/
+/dist/
+*.sqlite
+*.sqlite3
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+/.wheelhouse/
+*.egg-info/
 /.venv/
 *.so
 *.dylib

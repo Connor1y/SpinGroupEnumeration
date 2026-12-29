@@ -15,7 +15,7 @@ from pathlib import Path
 
 import numpy as np
 
-src = Path(__file__).resolve().parents[2] / "data" / "parents" / "axial"
+src = Path(__file__).resolve().parents[1] / "data" / "parents" / "axial"
 
 
 def Z(x):

@@ -17,7 +17,7 @@ class Inputs(unittest.TestCase):
             entries[name] = digest
         names = {
             p.relative_to(ROOT).as_posix()
-            for folder in ["data", "reference", "licenses"]
+            for folder in ["spinenum/data", "spinenum/reference", "licenses"]
             for p in (ROOT / folder).rglob("*")
             if p.is_file() and not p.name.startswith(".")
         }
@@ -29,7 +29,9 @@ class Inputs(unittest.TestCase):
 
     def test_only_ordinary_parents(self):
         for mode, count in [("bulk", 230), ("film", 80)]:
-            values = json.loads((ROOT / "data/parents" / f"{mode}.json").read_bytes())
+            values = json.loads(
+                (ROOT / "spinenum/data/parents" / f"{mode}.json").read_bytes()
+            )
             self.assertEqual([v["n"] for v in values], list(range(1, count + 1)))
             permitted = {"rank", "n", "P", "R", "T", "U"}
             if mode == "bulk":

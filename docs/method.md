@@ -56,6 +56,6 @@ The group type is an orbit. To preserve the historical representative in ranks t
 
 Two controls exercise the difference between missing and excessive identifications. For the inversion parent at index two, considering neither basis nor origin changes gives 14 collinear candidates. Origin changes alone give 7, linear changes alone give 2, and the complete action gives 1. In the threefold parent at index eight, the frequencies 1 and 3 remain distinct. Multiplication by 3 on an abstract cyclic quotient does not lift to a unimodular axial change.
 
-## Limits of the evidence
+## Larger translation indices
 
-The computation is finite for the specified parent tables and $1\le n\le 12$. Matrix construction uses floating-point arithmetic only after the exact lattice, kernel and character decisions. Its explicit numerical checks complement the classification argument. Higher indices require reconsidering arithmetic bounds, the set of parent cases and the numerical tests. No statement about incommensurate order follows from the counts.
+This page describes the finite character calculation behind the catalogue. The current Python API also includes a [second algorithm for higher indices](extension.md). Both constructions use the same affine equivalence. The numerical evidence in [validation](validation.md) applies to the indicated parent sets and tested indices. Neither construction treats incommensurate order.

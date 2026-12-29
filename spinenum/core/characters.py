@@ -50,6 +50,12 @@ def gp(F):
 
 @lru_cache(None)
 def native_libraries():
+    # The wheel runs without a compiler. The independent native replay
+    # remains available explicitly for the audited range.
+    if os.environ.get("SPINENUM_NATIVE") != "1":
+        from .portable import certify_center, product_error
+
+        return certify_center, product_error
     # Compile this checkout into an isolated directory. Never load a cached binary.
     with TemporaryDirectory(prefix="spinenum-") as folder:
         out = Path(folder)
@@ -94,10 +100,10 @@ def powers(e):
     return p, poly
 
 
-def certify(F, proposal):
+def certify(F, proposal, *, extended=False):
     n = len(F)
     e, ids, fs, tr = proposal
-    assert 1 <= e <= n <= 576 and n % e == 0 and e <= 200
+    assert 1 <= e <= n and n % e == 0
     poly = powers(e)[1]
     d = len(poly) - 1
     k = len(fs)
@@ -106,8 +112,9 @@ def certify(F, proposal):
     S = Z(fs)
     assert (C >= 0).all() and (C < k).all() and (abs(S) <= 1).all()
     assert C.shape == (n,) and X.shape == (k, k, d) and S.shape == (k,)
-    assert (
+    assert extended or (
         n <= 576
+        and e <= 200
         and k <= 120
         and d <= 32
         and abs(X).max() <= 32
@@ -118,7 +125,13 @@ def certify(F, proposal):
         k,
         d,
     )
-    native_libraries()[0](n, k, d, np.ascontiguousarray(F), C, X, S, poly)
+    if extended:
+        from .portable import certify_center
+
+        validate = certify_center
+    else:
+        validate = native_libraries()[0]
+    validate(n, k, d, np.ascontiguousarray(F), C, X, S, poly)
     reps = np.unique(C, return_index=True)[1]
     dual = C[F.argmin(axis=1)[reps]]
     real = {}

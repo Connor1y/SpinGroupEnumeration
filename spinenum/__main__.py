@@ -28,13 +28,13 @@ from .core.tables import Tables  # noqa: E402
 from .periodic.distinct import audit  # noqa: E402
 from .sweep import FAMILIES, census_rows  # noqa: E402
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parent
 COLS = "family D p parent ik raw collinear coplanar noncoplanar orbits".split()
 
 
 def parse(args):
     p = argparse.ArgumentParser(
-        description="Enumerate commensurate spin groups with 1 ≤ i_k ≤ 12."
+        description="Audit the frozen catalogue (1 ≤ i_k ≤ 12). To generate any index, use 'spinenum build --help'."
     )
     p.add_argument(
         "--family", choices=FAMILIES, help="By default, run all six families."
@@ -231,5 +231,68 @@ def run(args=None):
     return report
 
 
-if __name__ == "__main__":
+def build(args):
+    from .database import build_database
+
+    p = argparse.ArgumentParser(
+        prog="spinenum build",
+        description="Build or extend a local database at any positive translation index.",
+    )
+    p.add_argument(
+        "file", type=Path, help="SQLite path. Existing completed work is reused."
+    )
+    p.add_argument("--family", required=True, choices=FAMILIES, type=str.upper)
+    p.add_argument(
+        "--parent", type=int, help="Omit to process all parents of this family"
+    )
+    period = p.add_mutually_exclusive_group(required=True)
+    period.add_argument("--ik", nargs="+", type=int, help="One or more exact indices")
+    period.add_argument(
+        "--max-ik", type=int, help="Inclusive upper bound, starting at 1"
+    )
+    p.add_argument(
+        "--wp",
+        action="store_true",
+        help="Include Wyckoff orbits and moment constraints",
+    )
+    p.add_argument(
+        "--bz", action="store_true", help="Include reciprocal space and path data"
+    )
+    p.add_argument("--rep", choices=("single", "double", "both"), default=False)
+    p.add_argument(
+        "--kpoints", nargs="+", help="Limit representations to these k labels"
+    )
+    p.add_argument("--verify", choices=("generators", "all"), default="generators")
+    a = p.parse_args(args)
+
+    def status(x):
+        print(json.dumps(x, ensure_ascii=False), flush=True)
+
+    try:
+        result = build_database(
+            a.file,
+            a.family,
+            parent=a.parent,
+            ik=a.ik,
+            max_ik=a.max_ik,
+            wp=a.wp,
+            bz=a.bz,
+            rep=a.rep,
+            kpoints=a.kpoints,
+            verify=a.verify,
+            progress=status,
+        )
+    except ValueError as exc:
+        p.error(str(exc))
+    status(result)
+
+
+def main():
+    if sys.argv[1:2] == ["build"]:
+        build(sys.argv[2:])
+        return
     run(sys.argv[1:])
+
+
+if __name__ == "__main__":
+    main()
